@@ -31,6 +31,14 @@
     "message": "Prevent creating instances of this group in different windows, move tabs into existing groups in other windows instead.",
     "description": "The description of the single window checkbox in the edit dialog."
   },
+  "checkboxSkipGrouped": {
+    "message": "Respect existing groups",
+    "description": "The label of the skip-grouped checkbox in the edit dialog."
+  },
+  "checkboxSkipGroupedDescription": {
+    "message": "Don't pull tabs into this group if they already belong to another tab group.",
+    "description": "The description of the skip-grouped checkbox in the edit dialog."
+  },
   "noGroupTitle": {
     "message": "no title",
     "description": "A group with an empty title"

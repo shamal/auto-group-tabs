@@ -40,6 +40,11 @@ export function useGroupConfigurations() {
         if (!('merge' in group.options)) {
           group.options.merge = false
         }
+
+        // The 'skipGrouped' option was added later, add it if missing
+        if (!('skipGrouped' in group.options)) {
+          group.options.skipGrouped = false
+        }
       }
 
       return storedGroups
