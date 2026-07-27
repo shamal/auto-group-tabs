@@ -5,6 +5,7 @@ import { colors } from './resources'
 export const SaveOptionsSchema = z.object({
   strict: z.boolean().default(false),
   merge: z.boolean().default(false),
+  skipGrouped: z.boolean().default(false),
 })
 
 const matcherPatternRegex = new RegExp(matcherPattern)

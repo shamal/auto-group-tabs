@@ -38,6 +38,7 @@ const props = withDefaults(
     options: () => ({
       strict: false,
       merge: false,
+      skipGrouped: false,
     }),
   },
 )
@@ -64,6 +65,7 @@ const editTitleLazy = ref(editTitle.value)
 const editColor = ref(props.color)
 const editStrict = ref(props.options.strict)
 const editMerge = ref(props.options.merge)
+const editSkipGrouped = ref(props.options.skipGrouped)
 const editFieldBlurred = ref(false)
 
 const colorMenu = ref()
@@ -88,6 +90,7 @@ watch(
     editColor.value = props.color
     editStrict.value = props.options.strict
     editMerge.value = props.options.merge
+    editSkipGrouped.value = props.options.skipGrouped
     editFieldBlurred.value = false
 
     await nextTick()
@@ -139,6 +142,7 @@ function save(event: KeyboardEvent) {
   emit('save', editTitle.value, editColor.value, {
     strict: editStrict.value,
     merge: editMerge.value,
+    skipGrouped: editSkipGrouped.value,
   })
   show.value = false
 }
@@ -222,6 +226,18 @@ function remove() {
               {{ msg.checkboxMerge }}
               <template #secondary>
                 {{ msg.checkboxMergeDescription }}
+              </template>
+            </LabelText>
+          </ToggleLabel>
+        </CardSection>
+
+        <CardSection ghost tight collapse seamless class="radio-container">
+          <v-checkbox id="edit-dialog-skip-grouped" v-model="editSkipGrouped" />
+          <ToggleLabel for="edit-dialog-skip-grouped">
+            <LabelText>
+              {{ msg.checkboxSkipGrouped }}
+              <template #secondary>
+                {{ msg.checkboxSkipGroupedDescription }}
               </template>
             </LabelText>
           </ToggleLabel>

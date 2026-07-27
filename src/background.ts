@@ -129,9 +129,30 @@ async function assignTabsToGroup(
 
   if (tabs.length === 0) return
 
-  const windowId = tabs[0].windowId
-
   const tabGroupPredicate = createGroupConfigurationMatcher(group)
+
+  // When 'skipGrouped' is enabled, don't pull tabs that already belong to a
+  // different tab group (e.g. one the user assigned manually). Ungrouped tabs
+  // and tabs already in this configuration's own group are still handled.
+  if (group.options.skipGrouped) {
+    tabs = tabs.filter(tab => {
+      if (
+        tab.groupId === undefined ||
+        tab.groupId === chrome.tabGroups.TAB_GROUP_ID_NONE
+      ) {
+        return true
+      }
+
+      const currentTabGroup = chromeState.tabGroups.items.value.find(
+        tabGroup => tabGroup.id === tab.groupId,
+      )
+      return currentTabGroup ? tabGroupPredicate(currentTabGroup) : false
+    })
+
+    if (tabs.length === 0) return
+  }
+
+  const windowId = tabs[0].windowId
 
   // Get existing tab groups that match the configured group
   const targetTabGroupInSameWindow =
@@ -403,6 +424,10 @@ watch(
 
       // Group's 'merge' option changed
       if (oldGroup.options.merge !== newGroup.options.merge) return true
+
+      // Group's 'skipGrouped' option changed
+      if (oldGroup.options.skipGrouped !== newGroup.options.skipGrouped)
+        return true
 
       // Group has different matchers than before
       if (oldGroup.matchers.length !== newGroup.matchers.length) return true

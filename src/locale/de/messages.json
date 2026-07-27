@@ -31,6 +31,14 @@
     "message": "Vermeide das Erstellen dieser Gruppe in mehreren Fenstern; verschiebe stattdessen Tabs zur bestehenden Gruppe in einem anderen Browserfenster.",
     "description": "The description of the merge checkbox in the edit dialog."
   },
+  "checkboxSkipGrouped": {
+    "message": "Bestehende Gruppen beachten",
+    "description": "The label of the skip-grouped checkbox in the edit dialog."
+  },
+  "checkboxSkipGroupedDescription": {
+    "message": "Verschiebe Tabs nicht in diese Gruppe, wenn sie bereits zu einer anderen Tab-Gruppe gehören.",
+    "description": "The description of the skip-grouped checkbox in the edit dialog."
+  },
   "noGroupTitle": {
     "message": "kein Titel",
     "description": "A group with an empty title"
