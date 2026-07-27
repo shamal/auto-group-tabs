@@ -87,13 +87,15 @@ const autoCloseNamesText = computed({
   },
 })
 
-const autoCloseKeep = computed({
+const autoCloseKeep = computed<number, number | string>({
   get: () => autoClose.data.value.keep,
   set: value => {
+    if (value === '' || value === null || value === undefined) return
     const parsed = Number(value)
+    if (!Number.isFinite(parsed)) return
     autoClose.data.value = {
       ...autoClose.data.value,
-      keep: Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : 0,
+      keep: Math.max(0, Math.floor(parsed)),
     }
   },
 })
