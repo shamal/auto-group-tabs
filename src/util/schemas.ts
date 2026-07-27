@@ -39,3 +39,8 @@ export const GroupConfigurationSchemas = z
 
     return groupConfigurationIds.size === groupConfigurations.length
   }, 'Duplicate group configuration IDs are not allowed')
+
+export const AutoCloseSettingsSchema = z.object({
+  names: z.array(z.string()).default(['Claude (MCP)', 'Claude']),
+  keep: z.number().int().min(0).default(5),
+})

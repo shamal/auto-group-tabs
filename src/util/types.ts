@@ -5,6 +5,7 @@ export type SaveOptions = z.infer<typeof schemas.SaveOptionsSchema>
 export type GroupConfiguration = z.infer<
   typeof schemas.GroupConfigurationSchema
 >
+export type AutoCloseSettings = z.infer<typeof schemas.AutoCloseSettingsSchema>
 
 // Use JSON file as typings for messages
 import type Messages from '@/locale/en/messages.json'

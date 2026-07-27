@@ -4,6 +4,7 @@ import {
   TabUpdate,
   tickResetRef,
   useGroupConfigurations,
+  useAutoCloseSettings,
   ignoreChromeRuntimeEvents,
   useChromeState,
 } from '@/composables'
@@ -14,6 +15,7 @@ import {
 } from '@/util/group-configurations'
 import { GroupCreationTracker } from '@/util/group-creation-tracker'
 import { generateMatcherRegex } from '@/util/matcher-regex'
+import { computeGroupsToClose } from '@/util/stale-tab-groups'
 import { GroupConfiguration, NonEmptyArray } from '@/util/types'
 import { when } from '@/util/when'
 
@@ -22,6 +24,8 @@ ignoreChromeRuntimeEvents.value = true
 const groupConfigurations = useGroupConfigurations()
 
 const chromeState = useChromeState()
+
+const autoCloseSettings = useAutoCloseSettings()
 
 // Augmented group configurations are group configurations with
 // enhanced functionality, e.g. matchers converted to regular expressions
@@ -336,6 +340,55 @@ async function ungroupAppropriateTabs(tabs: chrome.tabs.Tab[]) {
   }
 }
 
+let closingStaleGroups = false
+
+/**
+ * Close accumulating stale tab groups (e.g. Claude Code's `Claude (MCP)`
+ * groups) according to the user's auto-close settings: keep the newest
+ * `keep` groups per configured name, close the tabs of the rest.
+ */
+async function closeStaleTabGroups() {
+  if (closingStaleGroups) return
+  if (programmaticallyUpdatingTabGroups.value) return
+  if (!autoCloseSettings.loaded.value) return
+
+  const idsToClose = computeGroupsToClose(
+    chromeState.tabGroups.items.value,
+    autoCloseSettings.data.value,
+  )
+  if (idsToClose.length === 0) return
+
+  closingStaleGroups = true
+  try {
+    for (const groupId of idsToClose) {
+      const tabIdsToClose = chromeState.tabs.items.value
+        .filter(
+          tab =>
+            tab.groupId === groupId &&
+            (tab.splitViewId === undefined ||
+              tab.splitViewId === chrome.tabs.SPLIT_VIEW_ID_NONE),
+        )
+        .flatMap(tab => tab.id ?? [])
+
+      if (tabIdsToClose.length === 0) continue
+
+      console.debug(
+        'Closing stale tab group %o (%o tabs)',
+        groupId,
+        tabIdsToClose.length,
+      )
+
+      try {
+        await chrome.tabs.remove(tabIdsToClose)
+      } catch (error) {
+        console.error('Could not close stale tab group %o:', groupId, error)
+      }
+    }
+  } finally {
+    closingStaleGroups = false
+  }
+}
+
 async function groupAllAppropriateTabs() {
   const assignedTabIds = new Set<number>()
 
@@ -539,6 +592,15 @@ watch(
   { immediate: true },
 )
 
+// Sweep stale tab groups whenever the set of groups or the settings change
+watch(
+  [chromeState.tabGroups.items, autoCloseSettings.data],
+  async () => {
+    await closeStaleTabGroups()
+  },
+  { deep: true },
+)
+
 const tabGroupsHistory = useRefHistory(chromeState.tabGroups.items, {
   capacity: 2,
 })
@@ -651,6 +713,9 @@ when(groupConfigurations.loaded)
       'Initial grouping done, begin listening to chrome runtime events...',
     )
     ignoreChromeRuntimeEvents.value = false
+
+    console.debug('Sweeping stale tab groups on startup...')
+    await closeStaleTabGroups()
 
     watch(
       chromeState.tabs.lastUpdated,

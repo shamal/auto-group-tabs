@@ -211,6 +211,26 @@
     "message": "Die Erweiterung scheint nicht zu reagieren oder neue Regeln nicht anzuwenden? Klicke hier.",
     "description": "Subtitle of the force reload section"
   },
+  "settingsAutoCloseTitle": {
+    "message": "Alte Gruppen automatisch schließen",
+    "description": "Title of the auto-close section in the settings dialog."
+  },
+  "settingsAutoCloseSubtitle": {
+    "message": "Behalte nur die neuesten passenden Tab-Gruppen und schließe ältere Duplikate (z. B. übrig gebliebene \"Claude (MCP)\"-Gruppen). Dabei werden die Tabs der älteren Gruppen geschlossen.",
+    "description": "Subtitle explaining the auto-close section."
+  },
+  "settingsAutoCloseNamesLabel": {
+    "message": "Gruppennamen zum automatischen Schließen",
+    "description": "Label for the textarea listing group names to auto-close."
+  },
+  "settingsAutoCloseNamesHint": {
+    "message": "Ein Name pro Zeile. Groß-/Kleinschreibung wird ignoriert.",
+    "description": "Hint under the group-names textarea."
+  },
+  "settingsAutoCloseKeepLabel": {
+    "message": "Anzahl der neuesten Gruppen, die pro Name behalten werden",
+    "description": "Label for the keep-count number field."
+  },
   "suggestionTitle": {
     "message": "Vorschläge",
     "description": "Suggestions title for matcher patterns"
