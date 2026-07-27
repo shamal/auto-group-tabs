@@ -41,7 +41,7 @@ describe('computeGroupsToClose', () => {
   it('closes all matching groups when keep is 0', () => {
     const tabGroups = groups([1, 'Claude'], [2, 'Claude'])
     expect(
-      computeGroupsToClose(tabGroups, { names: ['Claude'], keep: 0 }).sort(),
+      computeGroupsToClose(tabGroups, { names: ['Claude'], keep: 0 }).sort((a, b) => a - b),
     ).toEqual([1, 2])
   })
 
@@ -65,7 +65,14 @@ describe('computeGroupsToClose', () => {
   it('clamps negative keep to 0', () => {
     const tabGroups = groups([1, 'Claude'], [2, 'Claude'])
     expect(
-      computeGroupsToClose(tabGroups, { names: ['Claude'], keep: -3 }).sort(),
+      computeGroupsToClose(tabGroups, { names: ['Claude'], keep: -3 }).sort((a, b) => a - b),
+    ).toEqual([1, 2])
+  })
+
+  it('does not double-count duplicate names', () => {
+    const tabGroups = groups([1, 'Claude'], [2, 'Claude'], [3, 'Claude'])
+    expect(
+      computeGroupsToClose(tabGroups, { names: ['Claude', 'CLAUDE ', ' claude'], keep: 1 }).sort((a, b) => a - b),
     ).toEqual([1, 2])
   })
 })
