@@ -215,6 +215,26 @@
     "message": "Neuzuweisung",
     "description": "Name of the reassign section"
   },
+  "settingsAutoCloseTitle": {
+    "message": "Auto-close stale groups",
+    "description": "Title of the auto-close section in the settings dialog."
+  },
+  "settingsAutoCloseSubtitle": {
+    "message": "Keep only the newest matching tab groups and close older duplicates (e.g. leftover \"Claude (MCP)\" groups). This closes the tabs in the older groups.",
+    "description": "Subtitle explaining the auto-close section."
+  },
+  "settingsAutoCloseNamesLabel": {
+    "message": "Group names to auto-close",
+    "description": "Label for the textarea listing group names to auto-close."
+  },
+  "settingsAutoCloseNamesHint": {
+    "message": "One name per line. Matching is case-insensitive.",
+    "description": "Hint under the group-names textarea."
+  },
+  "settingsAutoCloseKeepLabel": {
+    "message": "Newest groups to keep per name",
+    "description": "Label for the keep-count number field."
+  },
   "suggestionTitle": {
     "message": "Suggestions",
     "description": "Suggestions title for matcher patterns"
